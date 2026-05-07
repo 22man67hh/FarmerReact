@@ -26,7 +26,7 @@ export const getPendingVehicle = createAsyncThunk(
 );
 export const getBookingVehicle = createAsyncThunk(
   "booking/getBookingVehicle",
-  async ({  userId,bookinsStatus }, { getState, rejectWithValue }) => {
+  async ({  userId,bookingStatus }, { getState, rejectWithValue }) => {
     try {
       const jwt = getState().auth.jwt;
       if (!jwt) {

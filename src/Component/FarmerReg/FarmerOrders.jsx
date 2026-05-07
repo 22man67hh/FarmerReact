@@ -552,49 +552,73 @@ status:selectedStatus
       )}
 
       {/* Status Update Modal */}
-      {statusModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-lg shadow-xl max-w-md w-full">
-            <div className="p-6">
-              <h3 className="text-lg font-medium text-gray-900 mb-4">Update Order Status</h3>
-              
-              <div className="space-y-4">
-                {statusOptions.map(option => (
-                  <div key={option} className="flex items-center">
-                    <input
-                      id={`status-${option}`}
-                      name="status"
-                      type="radio"
-                      checked={selectedStatus === option}
-                      onChange={() => setSelectedStatus(option)}
-                      className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300"
-                    />
-                    <label htmlFor={`status-${option}`} className="ml-3 block text-sm font-medium text-gray-700">
-                      {option.replace(/_/g, ' ')}
-                    </label>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-6 flex justify-end space-x-3">
-                <button
-                  onClick={() => setStatusModalOpen(false)}
-                  className="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400"
+     {statusModalOpen && (
+  <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div className="bg-white rounded-lg shadow-xl max-w-md w-full">
+      <div className="p-6">
+        <h3 className="text-lg font-medium text-gray-900 mb-4">Update Order Status</h3>
+        
+        <div className="space-y-4">
+          {statusOptions.map(option => {
+            // Determine if this option should be disabled
+            let disabled = false;
+            
+            // Current order status
+            const currentStatus = selectedOrder?.status;
+            
+            // Status transition rules
+            if (currentStatus === 'CONFIRMED') {
+              disabled = ['PENDING', 'CANCELLED', 'DELIVERED'].includes(option);
+            } else if (currentStatus === 'OUT_FOR_DELIVERY') {
+              disabled = option !== 'DELIVERED';
+            } else if (currentStatus === 'DELIVERED') {
+              disabled = true; // All options disabled
+            } else if (currentStatus === 'CANCELLED') {
+              disabled = true; // All options disabled
+            }
+            
+            return (
+              <div key={option} className="flex items-center">
+                <input
+                  id={`status-${option}`}
+                  name="status"
+                  type="radio"
+                  checked={selectedStatus === option}
+                  onChange={() => setSelectedStatus(option)}
+                  className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300"
+                  disabled={disabled}
+                />
+                <label 
+                  htmlFor={`status-${option}`} 
+                  className={`ml-3 block text-sm font-medium ${
+                    disabled ? 'text-gray-400' : 'text-gray-700'
+                  }`}
                 >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleStatusUpdate}
-                  className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
-                >
-                  Update Status
-                </button>
+                  {option.replace(/_/g, ' ')}
+                </label>
               </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
-      )}
 
+        <div className="mt-6 flex justify-end space-x-3">
+          <button
+            onClick={() => setStatusModalOpen(false)}
+            className="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={handleStatusUpdate}
+            className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+          >
+            Update Status
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
       {/* Delivery Type Modal */}
       {deliveryModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">

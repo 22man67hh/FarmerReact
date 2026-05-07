@@ -118,7 +118,7 @@ function Croute() {
   <Route path="/admin" element={<AdDashboard />}>
     <Route index element={<AdLandingPage />} />
     <Route path="dashboard" element={<AdLandingPage />} />
-    <Route path="farmers" element={<FetchFarmers />} />
+    <Route path="farmer" element={<FetchFarmers />} />
     <Route path="retailerApplication" element={<AdminApplications />} />
     <Route path="adfarmer/:slug" element={<FarmerDeta />} /> 
         <Route path="animalApplication" element={<AdminAnimalApplication />} /> 

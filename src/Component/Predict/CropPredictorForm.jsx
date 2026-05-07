@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   TextField,
   Button,
@@ -14,6 +14,7 @@ import { toast } from 'react-toastify';
 import { API_URL } from '../Config/api';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
 
 const initialValues = {
   N: '',
@@ -38,16 +39,17 @@ const validationSchema = Yup.object({
 const CropPredictorForm = () => {
   const { farmer } = useSelector((state) => state.farmer);
   const navigate = useNavigate();
+  const [result, setResult] = useState(null);
 
-  useEffect(() => {
-    if (!farmer) {
-      navigate("/", { 
-        state: { 
-          message: "You need to be a farmer to access this feature" 
-        } 
-      });
-    }
-  }, [farmer, navigate]);
+  // useEffect(() => {
+  //   if (!farmer) {
+  //     navigate("/", { 
+  //       state: { 
+  //         message: "You need to be a farmer to access this feature" 
+  //       } 
+  //     });
+  //   }
+  // }, [farmer, navigate]);
 
   const handleSubmit = async (values, { setSubmitting, resetForm }) => {
     try {
@@ -58,18 +60,23 @@ const CropPredictorForm = () => {
         }
       });
 
+      // Set result for displaying crop and detailed guidance
+      setResult({
+        crop: response.data.predictedCrop,
+        guidance: response.data.guidance
+      });
+console.log(response.data);
       toast.success(`Suggested crop: ${response.data.predictedCrop}`);
     } catch (error) {
       toast.error('Prediction failed');
     } finally {
       setSubmitting(false);
-      resetForm();
+      // resetForm();
     }
   };
 
   return (
-    <Box className='max-w-md mx-auto mt-8 p-4'>
-      <Card>
+<Box sx={{ maxWidth: 800, width: '90%', mx: 'auto', mt: 8, p: 4 }}>      <Card>
         <Typography variant='h5' align='center' mt={2}>
           Crop Prediction Form
         </Typography>
@@ -116,6 +123,18 @@ const CropPredictorForm = () => {
               </Form>
             )}
           </Formik>
+
+          {/* Display Prediction Result */}
+          {result && result.guidance && (
+  <Card sx={{ mt: 4, p: 2, backgroundColor: '#f9f9f9' }}>
+    <Typography variant='h6'>Predicted Crop: {result.crop}</Typography>
+    <Typography variant='subtitle1' mt={2}>Guidance:</Typography>
+    <Box sx={{ mt: 1, maxHeight: 400, overflowY: 'auto' }}>
+      <ReactMarkdown>{result.guidance}</ReactMarkdown>
+    </Box>
+  </Card>
+)}
+
         </CardContent>
       </Card>
     </Box>

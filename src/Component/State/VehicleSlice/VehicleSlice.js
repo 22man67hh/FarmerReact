@@ -9,7 +9,9 @@ export const ApplicationVehicle = createAsyncThunk(
         `${API_URL}/api/vehicles/register`,
         credentials,
         {
-          headers: { Authorization: `Bearer ${jwt}` },
+          headers: { Authorization: `Bearer ${jwt}` ,
+         'Content-Type': 'application/json'
+        },
         }
       );
       if(res.data){

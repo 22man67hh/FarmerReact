@@ -17,7 +17,7 @@ const FetchFarmers = () => {
   useEffect(() => {
     const fetchFarmers = async () => {
       try {
-        const response = await fetch(`${API_URL}/api/admin/getFarmer`, {
+        const response = await fetch(`${API_URL}/api/admin/getFarmers`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('jwt')}`
           }
@@ -26,6 +26,7 @@ const FetchFarmers = () => {
           throw new Error('Failed to fetch farmers');
         }
         const data = await response.json();
+        console.log('Fetched farmers:', data);
         setFarmers(data);
         setFilteredFarmers(data);
       } catch (err) {

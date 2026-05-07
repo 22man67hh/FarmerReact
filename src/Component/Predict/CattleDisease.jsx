@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import { DEEPSEEK_API } from '../Config/api';
+import { API_URL, DEEPSEEK_API } from '../Config/api';
+import ReactMarkdown from 'react-markdown';
 
 const symptomsList = [
   'anorexia/भोक नलाग्ने',
@@ -103,7 +104,7 @@ const CattleDisease = () => {
   const [diseaseInfo, setDiseaseInfo] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-
+  const [result, setResult] = useState(null);
   const handleChange = (englishName) => {
     const currentlySelected = Object.values(selectedSymptoms).filter((val) => val === 1).length;
 
@@ -119,7 +120,7 @@ const CattleDisease = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setDiseaseInfo('');
+    setResult(null);
     setErrorMsg('');
 
     const selected = Object.entries(selectedSymptoms).filter(([_, v]) => v === 1);
@@ -133,11 +134,12 @@ const CattleDisease = () => {
     setLoading(true);
 
     try {
-      const { data } = await axios.post('http://127.0.0.1:5001/predict', symptomsPayload);
-      const predictedDisease = data.prediction;
-console.log(predictedDisease);
-
-      setDiseaseInfo(predictedDisease);
+const response = await axios.post(`${API_URL}/predict-diseases`, symptomsPayload);
+ const data = response.data;setResult({
+  disease:data.predictedDisease,
+  guidance: data.prompt || 'No additional guidance available.'
+})
+console.log(result)
     } catch (error) {
       console.error('Prediction failed:', error);
       setErrorMsg('An error occurred while predicting. Please try again later.');
@@ -189,12 +191,17 @@ console.log(predictedDisease);
         </button>
       </div>
 
-      {diseaseInfo && (
-        <div className="mt-6 p-4 border rounded bg-gray-100 whitespace-pre-wrap">
-          <h4 className="font-bold mb-2">🧠 Disease Info:</h4>
-        According to your selection we predict this diseases:= {diseaseInfo}
-        </div>
-      )}
+       {result && result.guidance && (
+  <div className="mt-6 p-4 border rounded bg-gray-100">
+    <h4 className="font-bold mb-2">🧠 Predicted Disease: {result.disease}</h4>
+    <div className="whitespace-pre-wrap">
+      <ReactMarkdown>
+        {result.guidance}
+      </ReactMarkdown>
+    </div>
+  </div>
+)}
+
     </div>
   );
 };

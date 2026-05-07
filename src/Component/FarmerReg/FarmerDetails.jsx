@@ -146,7 +146,6 @@ const handleQuantityChange = async (productId, newQuantity) => {
       }
     });
 
-    // Then make the API call
     await updateCartItem(productId, newQuantity);
     
     // Fetch fresh cart data to ensure sync
@@ -374,7 +373,7 @@ setCart(prevCart => prevCart.filter(item => item && item.product && item.product
         
         <div className="flex items-center mt-2">
          <div className="flex items-center mt-2">
-  {!farmer?.you && (
+
     <button 
       onClick={() => handleQuantityChange(product.id, quantity - 1)}
       className="px-3 py-1 bg-gray-200 rounded-l"
@@ -382,18 +381,15 @@ setCart(prevCart => prevCart.filter(item => item && item.product && item.product
     >
       -
     </button>
-  )}
 
   <span className="px-4 py-1 bg-gray-100">{quantity}</span>
 
-  {!farmer?.you && (
     <button 
       onClick={() => handleQuantityChange(product.id, quantity + 1)}
       className="px-3 py-1 bg-gray-200 rounded-r"
     >
       +
     </button>
-  )}
 </div>
 
         </div>
@@ -491,7 +487,7 @@ setCart(prevCart => prevCart.filter(item => item && item.product && item.product
         ))}
       </div>
 
-      <div className="grid gap-6">
+      <div className="flex flex-wrap gap-6 items-center justify-center">
         {activeTab === 'Animal_Product' &&
           filterProductByType('animal')?.map(renderProductCard)}
 

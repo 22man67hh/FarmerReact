@@ -58,19 +58,23 @@ const FarmerWorkRequests = () => {
         console.log(selectedApplication)
 
 
-  const handleDeactivate = async (workId) => {
-    try {
-      const token = localStorage.getItem("jwt");
-      await axios.patch(`${API_URL}/api/dailywages/workrequest/${workId}/deactivate`, {}, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      setRequests(requests.map(req => 
-        req.id === workId ? { ...req, isActive: false } : req
-      ));
-    } catch (err) {
-      setError(err.response?.data?.message || 'Failed to deactivate request');
-    }
-  };
+const handleDeactivate = async (workId) => {
+  try {
+    const token = localStorage.getItem("jwt");
+    await axios.put(`${API_URL}/api/dailywages/workrequest/${workId}/deactivate`, {}, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+
+    // update status so UI updates immediately
+    setRequests(prev =>
+      prev.map(req =>
+        req.id === workId ? { ...req, status: 'INACTIVE' } : req
+      )
+    );
+  } catch (err) {
+    setError(err.response?.data?.message || 'Failed to deactivate request');
+  }
+};
 
   const handleDelete = async (workId) => {
     if (!window.confirm('Are you sure you want to delete this request?')) return;

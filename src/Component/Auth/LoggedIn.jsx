@@ -63,7 +63,7 @@ function Login() {
   }, [success, isAdmin, isRetailer, retailerStatus, navigate, dispatch, user]);
 
   return (
-    <div className="login-container">
+    <div className="login-container mx-auto justify-center">
       {error && (
         <Typography variant="h6" color="error" className="text-center">
           {error}

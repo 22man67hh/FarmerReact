@@ -234,7 +234,7 @@ const renderApplicationDetailModal = () => {
                   {processing ? 'Processing...' : 'Reject Application'}
                 </button>
               <button
-  onClick={() => navigate(`/messages/${farmer.id}`)}
+  onClick={() => navigate(`/messages/${farmer.userId}`)}
                   className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 flex-1"
                 >
                   Chat With Farmer
@@ -469,7 +469,7 @@ const renderApplicationDetailModal = () => {
         <div className="p-4 bg-gray-50 border-t flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-3">
           <button
             className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
-            onClick={() => navigate(`/messages/${farmer.id}`)}
+            onClick={() => navigate(`/messages/${farmer.userId}`)}
           >
             Send Message
           </button>

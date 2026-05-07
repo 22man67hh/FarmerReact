@@ -28,40 +28,11 @@ const HeaderNav = () => {
   
   const [menuOpen, setMenuOpen] = useState(false);
   const [currentTime, setCurrentTime] = useState('');
-  const [weatherData, setWeatherData] = useState(null);
   const [activeDropdown, setActiveDropdown] = useState(null);
 
-useEffect(() => {
-  const fetchWeather = async (locationParam) => {
-    try {
-      const response = await axios.get(`${API_URL}/weather`, {
-        params: { location: locationParam }
-      });
-      setWeatherData(response.data);
-    } catch (error) {
-      console.error("Error fetching weather:", error);
-    }
-  };
-
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const { latitude, longitude } = position.coords;
-        fetchWeather(`${latitude},${longitude}`);
-      },
-      () => {
-        console.warn("Location denied. Using Kathmandu as fallback.");
-        fetchWeather("Kathmandu");
-      }
-    );
-  } else {
-    console.warn("Geolocation not supported. Using Kathmandu.");
-    fetchWeather("Kathmandu");
-  }
-}, []);
 
 
-console.log("Weather",weatherData);
+
   // Update time
   useEffect(() => {
     const updateTime = () => {
@@ -125,49 +96,7 @@ console.log("Weather",weatherData);
       <div className="bg-gray-800 text-white px-6 py-3 flex flex-col md:flex-row justify-between items-center">
         <div className="flex items-center gap-4 mb-2 md:mb-0">
           <span className="text-xl font-bold">Kishan ko Sarathi</span>
- {weatherData && (
-  <div className="bg-gradient-to-br from-blue-600 via-blue-500 to-blue-400 rounded-2xl shadow-xl p-4 w-72 text-white">
-    
-    {/* Title & Date */}
-    <div className="flex justify-between items-center mb-3">
-      <h3 className="text-lg font-semibold">Today’s Weather</h3>
-      <span className="text-xs opacity-80">
-        {new Date().toLocaleDateString("en-US", { weekday: 'short', month: 'short', day: 'numeric' })}
-      </span>
-    </div>
 
-    {/* Main Weather Info */}
-    <div className="flex items-center gap-4">
-      {/* Icon */}
-      <img
-        src={`http:${weatherData.current.condition.icon}`}
-        alt={weatherData.forecast.forecastday.day.condition.text}
-        className="w-14 h-14 drop-shadow-md"
-      />
-
-      {/* Temp & Condition */}
-      <div className="flex flex-col">
-        <span className="text-3xl font-bold">{weatherData.current.temp_c}°C</span>
-        <span className="text-sm italic opacity-90">{weatherData.current.condition.text}</span>
-      </div>
-    </div>
-
-    {/* Divider */}
-    <div className="my-3 h-px bg-white/30"></div>
-
-    {/* Extra Info */}
-    <div className="flex justify-between text-xs opacity-90">
-      <div>
-        <p className="font-medium">Feels like</p>
-        <p>{weatherData.current.feelslike_c}°C</p>
-      </div>
-      <div>
-        <p className="font-medium">Humidity</p>
-        <p>{weatherData.current.humidity}%</p>
-      </div>
-    </div>
-  </div>
-)}
 
 
         </div>

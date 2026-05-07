@@ -5,7 +5,8 @@ import axios from 'axios';
 import { useSelector } from 'react-redux';
 
 const FarmerD = () => {
-  const { farmer: currentFarmer } = useSelector((state) => state.farmer);
+  const { user: currentFarmer } = useSelector((state) => state.auth);
+  
   const { slug } = useParams();
   const navigate = useNavigate();
   const [farmer, setFarmer] = useState(null);
@@ -37,6 +38,8 @@ const FarmerD = () => {
   ];
 
 
+
+
   useEffect(() => {
     const fetchFarmerDetails = async () => {
       try {
@@ -46,6 +49,7 @@ const FarmerD = () => {
           }
         });
         setFarmer(response.data);
+        // console.log("Farmer Details:", response.data);
         // setIsCurrentUser(response.data.you || false);
         // console.log("You", response.data.you);
       } catch (err) {
@@ -60,37 +64,41 @@ const FarmerD = () => {
   }, [slug]);
 
 useEffect(()=>{
-  if(currentFarmer === farmer?.id){
+  if(currentFarmer?.id === farmer?.userId){
     setIsCurrentUser(true);
   }
 },[currentFarmer,farmer]);
 
 
-  const handleSendMessage = async () => {
-    try {
-      setProcessing(true);
-      await axios.post(
-        `${API_URL}/api/send-message`,
-        {
-          senderId: currentFarmer.id,
-          receiverId: farmer.id,
-          message: message,
-          applicationId: selectedApp?.id
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem('jwt')}`
-          }
-        }
-      );
-      setChatModalOpen(false);
-      setMessage('');
-    } catch (err) {
-      setError(err.response?.data?.message || err.message);
-    } finally {
-      setProcessing(false);
-    }
-  };
+console.log("Current Farmer ID:", currentFarmer?.id);
+console.log("Farmer User ID:", farmer?.userId);
+console.log("Is Current User:", isCurrentUser);
+
+  // const handleSendMessage = async () => {
+  //   try {
+  //     setProcessing(true);
+  //     await axios.post(
+  //       `${API_URL}/api/send-message`,
+  //       {
+  //         senderId: currentFarmer.id,
+  //         receiverId: farmer.id,
+  //         message: message,
+  //         applicationId: selectedApp?.id
+  //       },
+  //       {
+  //         headers: {
+  //           Authorization: `Bearer ${localStorage.getItem('jwt')}`
+  //         }
+  //       }
+  //     );
+  //     setChatModalOpen(false);
+  //     setMessage('');
+  //   } catch (err) {
+  //     setError(err.response?.data?.message || err.message);
+  //   } finally {
+  //     setProcessing(false);
+  //   }
+  // };
 
   const handleBuyRequest = (item) => {
     if (isCurrentUser) return;
@@ -174,11 +182,11 @@ useEffect(()=>{
                 Cancel
               </button>
               <button
-                onClick={handleSendMessage}
+                onClick={navigate(`/messages/${farmer.userId}`)}
                 disabled={!message || processing}
                 className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:bg-blue-300"
               >
-                {processing ? 'Sending...' : 'Send Message'}
+                Chat With Farmer
               </button>
             </div>
           </div>

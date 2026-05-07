@@ -9,7 +9,7 @@ const Services = () => {
       <Box
         sx={{
           width: 400,
-          height: 180,
+          height: {xs: 'auto', md:180,sm:210},
          backgroundColor: 'rgba(0, 255, 0, 0.2)',
           padding: 2,
           border: "2px solid lightgreen",
@@ -40,7 +40,7 @@ const Services = () => {
       <Box
         sx={{
           width: 400,
-          height: 180,
+          height: {xs: 'auto', md:180,sm:210},
          backgroundColor: 'rgba(0, 255, 0, 0.2)',
           padding: 2,
           border: "2px solid lightgreen",
@@ -71,7 +71,7 @@ const Services = () => {
       <Box
         sx={{
           width: 400,
-          height: 180,
+          height: {xs: 'auto', md:180,sm:210},
          backgroundColor: 'rgba(0, 255, 0, 0.2)',
           padding: 2,
           border: "2px solid lightgreen",
@@ -102,7 +102,7 @@ const Services = () => {
       <Box
         sx={{
           width: 400,
-          height: 180,
+          height: {xs: 'auto', md:180,sm:210},
          backgroundColor: 'rgba(0, 255, 0, 0.2)',
           padding: 2,
           border: "2px solid lightgreen",
@@ -115,7 +115,7 @@ const Services = () => {
           justifyContent: 'flex-start',
           textAlign:'left',
         boxShadow:5,
-        
+        sm:{height:200}
         }}
       >
        <Typography variant="h5" sx={{textDecoration:'underline',cursor:'pointer'}} gutterBottom>
@@ -123,7 +123,7 @@ const Services = () => {
         </Typography>
         <Typography variant="body1" sx={{
             font:'caption',
-            lineHeight:1.5
+            lineHeight:1.5,
         }}>
           FarmVerse provides a vehicle booking system that helps farmers transport goods easily.
           Farmers can book the vehicles like truck,tractor,thresor or etc.. to help them in agriculture.
@@ -133,7 +133,7 @@ const Services = () => {
       <Box
         sx={{
           width: 400,
-          height: 180,
+          height: {xs: 'auto', md:180,sm:210},
          backgroundColor: 'rgba(0, 255, 0, 0.2)',
           padding: 2,
           border: "2px solid lightgreen",
@@ -164,7 +164,7 @@ const Services = () => {
       <Box
         sx={{
           width: 400,
-          height: 180,
+          height: {xs: 'auto', md:180,sm:210},
          backgroundColor: 'rgba(0, 255, 0, 0.2)',
           padding: 2,
           border: "2px solid lightgreen",

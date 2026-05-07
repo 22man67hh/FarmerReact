@@ -26,7 +26,7 @@ const FarmerBookingsDashboard = () => {
 
   const { user } = useSelector((state) => state.auth);
   const { farmer } = useSelector((state) => state.farmer);
-  const { bookings, isLoading } = useSelector((state) => state.booking);
+  const  { bookings, isLoading } = useSelector((state) => state.booking);
 
   const [openDialog, setOpenDialog] = useState(false);
   const [selectedBooking, setSelectedBooking] = useState(null);
@@ -57,9 +57,9 @@ const FarmerBookingsDashboard = () => {
     setOpenDialog(false);
   };
 
-console.log("Selected Booking ID:", selectedBooking?.id);
-console.log("Farmer ID from Redux:", farmer?.id);
-  console.log("Vehicle Id",selectedBooking?.vehicle?.id)
+// console.log("Selected Booking ID:", selectedBooking?.id);
+// console.log("Farmer ID from Redux:", farmer?.id);
+//   console.log("Vehicle Id",selectedBooking?.vehicle?.id)
 
   const getStatusChip = (status) => {
     const color = {
